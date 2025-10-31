@@ -42,9 +42,9 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({ experience }) => {
 
         {/* Footer */}
         <div className="mt-4 flex items-center justify-between">
-          <p className="text-sm text-gray-800 font-medium">
-            From <span className="font-semibold">₹{experience.pricePerPerson}</span>
-          </p>
+          <p className="text-lg text-gray-800 font-medium">
+  From <span className="font-semibold text-xl">₹{experience.pricePerPerson}</span>
+</p>
           <Link
             to={`/experience/${experience._id}`}
             className="bg-yellow-400 hover:bg-yellow-500 text-black px-3 py-1 rounded-md text-sm font-medium"
