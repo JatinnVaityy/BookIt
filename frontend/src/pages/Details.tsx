@@ -54,7 +54,7 @@ export default function Details() {
   }
 
   return (
-    <div className="h-full overflow-y-auto bg-[#F9F9F9] ">
+    <div className="h-[calc(100vh-64px)] overflow-hidden bg-[#F9F9F9]">
       {/* ✅ Back Button */}
       <div className="max-w-6xl mx-auto px-6 md:px-8 py-4">
         <button
@@ -66,9 +66,10 @@ export default function Details() {
         </button>
       </div>
 
-      <div className="max-w-6xl mx-auto py-4 px-6 md:px-8 grid md:grid-cols-[2fr_1fr] gap-10">
-        {/* LEFT SECTION */}
-        <div>
+      {/* ✅ Main Content */}
+      <div className="max-w-6xl mx-auto py-4 px-6 md:px-8 grid md:grid-cols-[2fr_1fr] gap-10 h-[calc(100vh-80px)]">
+        {/* LEFT SECTION (scrollable) */}
+        <div className="overflow-y-auto pr-2 custom-scroll">
           <img
             src={experience.images?.[0]}
             alt={experience.title}
@@ -160,8 +161,8 @@ export default function Details() {
           </div>
         </div>
 
-        {/* RIGHT SECTION */}
-        <div className="bg-[#F9F9F9] p-6 rounded-xl border border-gray-200 h-fit self-start shadow-sm">
+        {/* RIGHT SECTION (sticky price box) */}
+        <div className="bg-[#F9F9F9] p-6 rounded-xl border border-gray-200 h-fit self-start shadow-sm sticky top-24">
           <div className="text-sm space-y-3">
             <div className="flex justify-between">
               <span>Starts at</span>

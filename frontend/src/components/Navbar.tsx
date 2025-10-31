@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 export default function Navbar() {
@@ -7,11 +7,13 @@ export default function Navbar() {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    nav(`/?search=${encodeURIComponent(query.trim())}`);
+    if (query.trim()) {
+      nav(`/?search=${encodeURIComponent(query.trim())}`);
+    }
   };
 
   return (
-    <header className="bg-white shadow flex-shrink-0 h-16 flex items-center">
+    <header className="sticky top-0 z-50 bg-white shadow flex-shrink-0 h-16 flex items-center">
       <div className="max-w-6xl mx-auto px-4 flex items-center justify-between w-full">
         <Link to="/" className="flex items-center space-x-2">
           <img
